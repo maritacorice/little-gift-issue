@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>THE LITTLE GIFT ISSUE.</title>
+  <meta name="description" content="A little something, just for you. 今年のクリスマスは、少しだけ特別な贈りものを。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Minimal Magazine Header -->
+  <header class="issue-header" id="issueHeader">
+    <div class="header-inner">
+      <button type="button" class="header-brand" id="brandBtn" aria-label="表紙へ戻る">
+        THE LITTLE GIFT ISSUE.
+      </button>
+      <div class="header-meta">
+        <span class="issue-page-indicator" id="pageIndicator">01 / 05</span>
+        <span class="issue-vol">NO. 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="magazine-shell" id="magazineShell">
+
+    <!-- ==================== PAGE 01: COVER ==================== -->
+    <section class="mag-page active" id="page-1" data-page="1" aria-label="Cover">
+      <div class="cover-spread">
+        <div class="cover-topline">
+          <span>SPECIAL CHRISTMAS EDITION</span>
+          <span>DEC. 2026</span>
+        </div>
+
+        <h1 class="cover-title">
+          THE LITTLE<br />
+          GIFT ISSUE.
+        </h1>
+
+        <p class="cover-subtitle">A little something, just for you.</p>
+
+        <figure class="editorial-figure cover-hero-figure">
+          <div class="photo-frame aspect-4x5">
+            <img
+              src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1080&q=80"
+              alt="温かみのある間接照明の部屋"
+              loading="eager"
+              data-fallback-label="Warm Room & Soft Light"
+            />
+          </div>
+          <figcaption class="editorial-caption">
+            <span class="cap-no">FIG. 01</span>
+            <span>Quiet afternoon light, warm room.</span>
+          </figcaption>
+        </figure>
+
+        <div class="cover-sub-gallery">
+          <figure class="editorial-figure">
+            <div class="photo-frame aspect-1x1">
+              <img
+                src="https://images.unsplash.com/photo-1461360228754-6e81c478b882?auto=format&fit=crop&w=700&q=80"
+                alt="レコードプレーヤーと音楽のある風景"
+                loading="lazy"
+                data-fallback-label="Vinyl & Music"
+              />
+            </div>
+            <figcaption class="editorial-caption">
+              <span class="cap-no">02</span>
+              <span>Soundtracks for home.</span>
+            </figcaption>
+          </figure>
+          <figure class="editorial-figure">
+            <div class="photo-frame aspect-1x1">
+              <img
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80"
+                alt="コーヒーのある穏やかな時間"
+                loading="lazy"
+                data-fallback-label="Coffee & Slow Morning"
+              />
+            </div>
+            <figcaption class="editorial-caption">
+              <span class="cap-no">03</span>
+              <span>Warm cup, slow days.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="cover-footer-block">
+          <p class="cover-jp">今年のクリスマスは、少しだけ特別な贈りものを。</p>
+          <p class="cover-note">何気ない日常を、これからは夫婦として大切にしていきたい。</p>
+          <button type="button" class="editorial-btn primary" data-go="2">
+            OPEN THE ISSUE <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 02: CHOOSE YOUR GIFT ==================== -->
+    <section class="mag-page" id="page-2" data-page="2" aria-label="Choose Your Gift">
+      <div class="page-eyebrow">
+        <span>PAGE 02</span>
+        <span class="eyebrow-line"></span>
+        <span>SELECTION</span>
+      </div>
+
+      <h2 class="section-title">TWO LITTLE<br />THINGS.</h2>
+
+      <p class="lead-jp">
+        今年のプレゼントは、ふたつ用意しました。<br />
+        どちらかひとつ、今の気分で選んでください。
+      </p>
+
+      <div id="lockedNotice" class="locked-notice hidden" role="status">
+        <span class="locked-badge">SELECTED</span>
+        <p id="lockedNoticeText"></p>
+        <button type="button" class="editorial-btn secondary" data-go="3">
+          選んだギフトのページへ <span class="arrow">→</span>
+        </button>
+      </div>
+
+      <div class="choice-list" id="choiceList">
+        <!-- OPTION A -->
+        <article class="choice-editorial-card" data-choice="A">
+          <div class="choice-index">OPTION A</div>
+          <figure class="editorial-figure">
+            <div class="photo-frame aspect-4x3">
+              <img
+                src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=960&q=80"
+                alt="カセットや音楽とリラックスする時間"
+                loading="lazy"
+                data-fallback-label="Slow Down — Cassette & Incense"
+              />
+            </div>
+            <figcaption class="editorial-caption">
+              <span class="cap-no">A / 01</span>
+              <span>Soft lights, analog sound, quiet evening.</span>
+            </figcaption>
+          </figure>
+          <div class="choice-copy">
+            <h3 class="choice-title">SLOW DOWN</h3>
+            <p class="choice-en-sub">For a little relaxation.</p>
+            <p class="choice-jp">癒しの時間を贈るプレゼント。</p>
+            <button type="button" class="editorial-btn choice-btn" data-select-gift="A">
+              A を選ぶ <span class="arrow">→</span>
+            </button>
+          </div>
+        </article>
+
+        <div class="choice-divider">
+          <span>OR</span>
+        </div>
+
+        <!-- OPTION B -->
+        <article class="choice-editorial-card" data-choice="B">
+          <div class="choice-index">OPTION B</div>
+          <figure class="editorial-figure">
+            <div class="photo-frame aspect-4x3">
+              <img
+                src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=960&q=80"
+                alt="本やジャズ、コーヒーのある知的な空間"
+                loading="lazy"
+                data-fallback-label="Get Inspired — Jazz & Books"
+              />
+            </div>
+            <figcaption class="editorial-caption">
+              <span class="cap-no">B / 01</span>
+              <span>Pages, jazz notes, and a curious afternoon.</span>
+            </figcaption>
+          </figure>
+          <div class="choice-copy">
+            <h3 class="choice-title">GET INSPIRED</h3>
+            <p class="choice-en-sub">For your curiosity.</p>
+            <p class="choice-jp">趣味や好奇心を刺激するプレゼント。</p>
+            <button type="button" class="editorial-btn choice-btn" data-select-gift="B">
+              B を選ぶ <span class="arrow">→</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <p class="choice-footnote">※ 一度決定した選択は変更できません。直感で選んでみてください。</p>
+    </section>
+
+    <!-- ==================== PAGE 03: GIFT REVEAL ==================== -->
+    <section class="mag-page" id="page-3" data-page="3" aria-label="Gift Reveal">
+      <div class="page-eyebrow">
+        <span>PAGE 03</span>
+        <span class="eyebrow-line"></span>
+        <span>REVEAL</span>
+      </div>
+
+      <!-- Content injected dynamically by script.js based on A or B -->
+      <div id="revealContent"></div>
+
+      <div class="page-cta-area">
+        <button type="button" class="editorial-btn primary" data-go="4">
+          FIND YOUR GIFT <span class="arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 04: THE HIDDEN CLUE ==================== -->
+    <section class="mag-page" id="page-4" data-page="4" aria-label="The Hidden Clue">
+      <div class="page-eyebrow">
+        <span>PAGE 04</span>
+        <span class="eyebrow-line"></span>
+        <span>THE HIDDEN CLUE</span>
+      </div>
+
+      <h2 class="section-title">WHERE IS IT<br />HIDING?</h2>
+
+      <p class="lead-jp">
+        プレゼントは、この家のどこかに隠してあります。<br />
+        ちょっとしたヒントを手がかりに、探してみてください。
+      </p>
+
+      <!-- Content injected dynamically by script.js based on A or B -->
+      <div id="clueContent"></div>
+
+      <div class="clue-hint-box">
+        <button type="button" class="editorial-btn hint-toggle-btn" id="toggleHintBtn" aria-expanded="false">
+          追加ヒントを見る <span class="arrow">＋</span>
+        </button>
+        <div class="extra-hint-panel hidden" id="extraHintPanel">
+          <div class="extra-hint-inner" id="extraHintContent"></div>
+        </div>
+      </div>
+
+      <div class="page-cta-area">
+        <button type="button" class="editorial-btn primary" data-go="5">
+          見つけたので次へ <span class="arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 05: THE ENDING ==================== -->
+    <section class="mag-page" id="page-5" data-page="5" aria-label="The Ending">
+      <div class="page-eyebrow">
+        <span>PAGE 05</span>
+        <span class="eyebrow-line"></span>
+        <span>EPILOGUE</span>
+      </div>
+
+      <h2 class="ending-title">LITTLE THINGS,<br />EVERYDAY.</h2>
+      <p class="ending-subtitle">何気ない毎日を、これからも。</p>
+
+      <figure class="editorial-figure ending-hero-figure">
+        <div class="photo-frame aspect-4x3">
+          <img
+            src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1080&q=80"
+            alt="温かく穏やかなリビングの風景"
+            loading="lazy"
+            data-fallback-label="Everyday Home"
+          />
+        </div>
+        <figcaption class="editorial-caption">
+          <span class="cap-no">FIN.</span>
+          <span>Our ordinary days, quietly glowing.</span>
+        </figcaption>
+      </figure>
+
+      <div class="ending-body">
+        <p>
+          特別な日ももちろん大切だけど、何でもない日を一緒に過ごす時間も、同じくらい大切にしていきたい。
+        </p>
+        <p>
+          これからは夫婦として、好きな音楽を聴いたり、おいしいものを食べたり、何もしない時間を楽しんだり。
+        </p>
+        <p>
+          そんな何気ない毎日を、ふたりとぬいぐるみ達で、過ごしていこうね。
+        </p>
+      </div>
+
+      <div class="ending-photo-strip">
+        <figure class="editorial-figure">
+          <div class="photo-frame aspect-1x1">
+            <img
+              src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=640&q=80"
+              alt="ギターのある静かな部屋"
+              loading="lazy"
+              data-fallback-label="Quiet Strings"
+            />
+          </div>
+        </figure>
+        <figure class="editorial-figure">
+          <div class="photo-frame aspect-1x1">
+            <img
+              src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=640&q=80"
+              alt="ゆったりと過ごせるソファ"
+              loading="lazy"
+              data-fallback-label="Our Sofa"
+            />
+          </div>
+        </figure>
+      </div>
+
+      <blockquote class="ending-quote">
+        Here’s to all the ordinary days ahead.
+      </blockquote>
+
+      <div class="ending-colophon">
+        <button type="button" class="colophon-mark" id="colophonMark" aria-label="Issue Mark">
+          THE LITTLE GIFT ISSUE.
+        </button>
+        <p>Merry Christmas, 2026.</p>
+        <div class="ending-nav-actions">
+          <button type="button" class="editorial-btn text-only" data-go="1">
+            ← 表紙へ戻る
+          </button>
+          <button type="button" class="editorial-btn text-only" data-go="4">
+            ヒントページを見返す
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Confirmation Modal for Gift Choice -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card">
+      <div class="modal-eyebrow">CONFIRMATION</div>
+      <h3 class="modal-title" id="confirmTitle">この選択で決定しますか？</h3>
+      <p class="modal-choice-label" id="modalChoiceLabel"></p>
+      <p class="modal-note">
+        一度決定すると、もう一方のプレゼントは選べなくなります。<br />
+        よろしいですか？
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="editorial-btn primary" id="confirmChoiceBtn">
+          決定する <span class="arrow">→</span>
+        </button>
+        <button type="button" class="editorial-btn secondary" id="cancelChoiceBtn">
+          もう少し考える
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <span>© 2026 THE LITTLE GIFT ISSUE.</span>
+    <span>PRIVATE CHRISTMAS EDITION</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
