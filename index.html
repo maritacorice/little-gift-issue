@@ -16,7 +16,7 @@
   <!-- Minimal Magazine Header -->
   <header class="issue-header" id="issueHeader">
     <div class="header-inner">
-      <button type="button" class="header-brand" id="brandBtn" aria-label="表紙へ戻る">
+      <button type="button" class="header-brand" id="brandBtn" aria-label="表紙へ戻る" onclick="window.__tlgiGo && window.__tlgiGo(1)">
         THE LITTLE GIFT ISSUE.
       </button>
       <div class="header-meta">
@@ -92,9 +92,9 @@
         <div class="cover-footer-block">
           <p class="cover-jp">今年のクリスマスは、少しだけ特別な贈りものを。</p>
           <p class="cover-note">何気ない日常を、これからは夫婦として大切にしていきたい。</p>
-          <button type="button" class="editorial-btn primary" data-go="2" onclick="document.querySelectorAll('.mag-page').forEach(s=>s.classList.remove('active'));document.getElementById('page-2').classList.add('active');window.scrollTo(0,0);">
-  OPEN THE ISSUE <span class="arrow">→</span>
-</button>
+          <button type="button" class="editorial-btn primary" data-go="2" onclick="window.__tlgiGo && window.__tlgiGo(2)">
+            OPEN THE ISSUE <span class="arrow">→</span>
+          </button>
         </div>
       </div>
     </section>
@@ -117,7 +117,7 @@
       <div id="lockedNotice" class="locked-notice hidden" role="status">
         <span class="locked-badge">SELECTED</span>
         <p id="lockedNoticeText"></p>
-        <button type="button" class="editorial-btn secondary" data-go="3">
+        <button type="button" class="editorial-btn secondary" data-go="3" onclick="window.__tlgiGo && window.__tlgiGo(3)">
           選んだギフトのページへ <span class="arrow">→</span>
         </button>
       </div>
@@ -144,7 +144,7 @@
             <h3 class="choice-title">SLOW DOWN</h3>
             <p class="choice-en-sub">For a little relaxation.</p>
             <p class="choice-jp">癒しの時間を贈るプレゼント。</p>
-            <button type="button" class="editorial-btn choice-btn" data-select-gift="A">
+            <button type="button" class="editorial-btn choice-btn" data-select-gift="A" onclick="window.__tlgiOpenModal && window.__tlgiOpenModal('A')">
               A を選ぶ <span class="arrow">→</span>
             </button>
           </div>
@@ -175,7 +175,7 @@
             <h3 class="choice-title">GET INSPIRED</h3>
             <p class="choice-en-sub">For your curiosity.</p>
             <p class="choice-jp">趣味や好奇心を刺激するプレゼント。</p>
-            <button type="button" class="editorial-btn choice-btn" data-select-gift="B">
+            <button type="button" class="editorial-btn choice-btn" data-select-gift="B" onclick="window.__tlgiOpenModal && window.__tlgiOpenModal('B')">
               B を選ぶ <span class="arrow">→</span>
             </button>
           </div>
@@ -193,11 +193,11 @@
         <span>REVEAL</span>
       </div>
 
-      <!-- Content injected dynamically by script.js based on A or B -->
+      <!-- Content injected dynamically based on A or B -->
       <div id="revealContent"></div>
 
       <div class="page-cta-area">
-        <button type="button" class="editorial-btn primary" data-go="4">
+        <button type="button" class="editorial-btn primary" data-go="4" onclick="window.__tlgiGo && window.__tlgiGo(4)">
           FIND YOUR GIFT <span class="arrow">→</span>
         </button>
       </div>
@@ -218,11 +218,11 @@
         ちょっとしたヒントを手がかりに、探してみてください。
       </p>
 
-      <!-- Content injected dynamically by script.js based on A or B -->
+      <!-- Content injected dynamically based on A or B -->
       <div id="clueContent"></div>
 
       <div class="clue-hint-box">
-        <button type="button" class="editorial-btn hint-toggle-btn" id="toggleHintBtn" aria-expanded="false">
+        <button type="button" class="editorial-btn hint-toggle-btn" id="toggleHintBtn" aria-expanded="false" onclick="window.__tlgiToggleHint && window.__tlgiToggleHint()">
           追加ヒントを見る <span class="arrow">＋</span>
         </button>
         <div class="extra-hint-panel hidden" id="extraHintPanel">
@@ -231,7 +231,7 @@
       </div>
 
       <div class="page-cta-area">
-        <button type="button" class="editorial-btn primary" data-go="5">
+        <button type="button" class="editorial-btn primary" data-go="5" onclick="window.__tlgiGo && window.__tlgiGo(5)">
           見つけたので次へ <span class="arrow">→</span>
         </button>
       </div>
@@ -308,10 +308,10 @@
         </button>
         <p>Merry Christmas, 2026.</p>
         <div class="ending-nav-actions">
-          <button type="button" class="editorial-btn text-only" data-go="1">
+          <button type="button" class="editorial-btn text-only" data-go="1" onclick="window.__tlgiGo && window.__tlgiGo(1)">
             ← 表紙へ戻る
           </button>
-          <button type="button" class="editorial-btn text-only" data-go="4">
+          <button type="button" class="editorial-btn text-only" data-go="4" onclick="window.__tlgiGo && window.__tlgiGo(4)">
             ヒントページを見返す
           </button>
         </div>
@@ -331,10 +331,10 @@
         よろしいですか？
       </p>
       <div class="modal-actions">
-        <button type="button" class="editorial-btn primary" id="confirmChoiceBtn">
+        <button type="button" class="editorial-btn primary" id="confirmChoiceBtn" onclick="window.__tlgiConfirmChoice && window.__tlgiConfirmChoice()">
           決定する <span class="arrow">→</span>
         </button>
-        <button type="button" class="editorial-btn secondary" id="cancelChoiceBtn">
+        <button type="button" class="editorial-btn secondary" id="cancelChoiceBtn" onclick="window.__tlgiCloseModal && window.__tlgiCloseModal()">
           もう少し考える
         </button>
       </div>
@@ -390,10 +390,7 @@
       clueAlt: "部屋のリラックススペース",
       clueCap: "A familiar place in our living room.",
       clueText:
-        "マリの定位置。
-何も考えず、音楽を聴いたり、ふたりで映画を見たり。
-いつも身体を預けているその場所を、
-今日は少しだけ、違う角度から眺めてみて。",
+        "マリの定位置。\n何も考えず、音楽を聴いたり、ふたりで映画を見たり。\nいつも身体を預けているその場所を、\n今日は少しだけ、違う角度から眺めてみて。",
       extraHintEn: "“Sometimes, the best things are hiding beneath you.”",
       extraHintJp: "「いつも座っている場所。視線を少し、下げてみて。」"
     },
@@ -430,11 +427,7 @@
       clueAlt: "静かに佇む楽器",
       clueCap: "Where quiet music waits.",
       clueText:
-        "音が鳴っていないときも、
-そこには音楽が静かに佇んでいる。
-弦を弾くと美しい音色がひびく。
-今日はその音色ではなく、
-その向こう側に目を向けてみて。",
+        "音が鳴っていないときも、\nそこには音楽が静かに佇んでいる。\n弦を弾くと美しい音色がひびく。\n今日はその音色ではなく、\nその向こう側に目を向けてみて。",
       extraHintEn: "“Look beyond the strings.”",
       extraHintJp: "「弦の向こう側。いつもは見えない、その後ろを覗いてみて。」"
     }
@@ -445,20 +438,32 @@
   let colophonTimer = null;
 
   function getSelectedGift() {
-    const val = localStorage.getItem(STORAGE_KEYS.gift);
-    return val === "A" || val === "B" ? val : null;
+    try {
+      const val = localStorage.getItem(STORAGE_KEYS.gift);
+      return val === "A" || val === "B" ? val : null;
+    } catch (_) {
+      return null;
+    }
   }
 
   function setSelectedGift(choice) {
-    localStorage.setItem(STORAGE_KEYS.gift, choice);
+    try {
+      localStorage.setItem(STORAGE_KEYS.gift, choice);
+    } catch (_) {}
   }
 
   function isHintOpen() {
-    return localStorage.getItem(STORAGE_KEYS.hintOpen) === "1";
+    try {
+      return localStorage.getItem(STORAGE_KEYS.hintOpen) === "1";
+    } catch (_) {
+      return false;
+    }
   }
 
   function setHintOpen(open) {
-    localStorage.setItem(STORAGE_KEYS.hintOpen, open ? "1" : "0");
+    try {
+      localStorage.setItem(STORAGE_KEYS.hintOpen, open ? "1" : "0");
+    } catch (_) {}
   }
 
   function applyImageFallbacks(root = document) {
@@ -498,8 +503,10 @@
 
     if (selected) {
       const data = GIFT_DATA[selected];
-      lockedNotice.classList.remove("hidden");
-      lockedNoticeText.textContent = `すでに「${data.code}：${data.title}」を選択済みです。選択は変更できません。`;
+      if (lockedNotice) lockedNotice.classList.remove("hidden");
+      if (lockedNoticeText) {
+        lockedNoticeText.textContent = `すでに「${data.code}：${data.title}」を選択済みです。選択は変更できません。`;
+      }
       cards.forEach((card) => {
         const c = card.getAttribute("data-choice");
         const btn = card.querySelector(".choice-btn");
@@ -517,7 +524,7 @@
         }
       });
     } else {
-      lockedNotice.classList.add("hidden");
+      if (lockedNotice) lockedNotice.classList.add("hidden");
       cards.forEach((card) => {
         const c = card.getAttribute("data-choice");
         const btn = card.querySelector(".choice-btn");
@@ -618,21 +625,25 @@
 
       <div class="clue-card">
         <div class="clue-label">FIRST CLUE — ${d.code}</div>
-        <p class="clue-text">${d.clueText}</p>
+        <p class="clue-text">${d.clueText.replace(/\n/g, "<br />")}</p>
       </div>
     `;
 
-    extraContainer.innerHTML = `
-      <p class="extra-hint-en">${d.extraHintEn}</p>
-      <p class="extra-hint-jp">${d.extraHintJp}</p>
-    `;
+    if (extraContainer) {
+      extraContainer.innerHTML = `
+        <p class="extra-hint-en">${d.extraHintEn}</p>
+        <p class="extra-hint-jp">${d.extraHintJp}</p>
+      `;
+    }
 
     const opened = isHintOpen();
-    panel.classList.toggle("hidden", !opened);
-    toggleBtn.setAttribute("aria-expanded", opened ? "true" : "false");
-    toggleBtn.innerHTML = opened
-      ? `追加ヒントを閉じる <span class="arrow">－</span>`
-      : `追加ヒントを見る <span class="arrow">＋</span>`;
+    if (panel) panel.classList.toggle("hidden", !opened);
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-expanded", opened ? "true" : "false");
+      toggleBtn.innerHTML = opened
+        ? `追加ヒントを閉じる <span class="arrow">－</span>`
+        : `追加ヒントを見る <span class="arrow">＋</span>`;
+    }
 
     applyImageFallbacks(container);
   }
@@ -642,7 +653,6 @@
     if (![1, 2, 3, 4, 5].includes(page)) page = 1;
 
     const selected = getSelectedGift();
-    // Guard pages 3-5 if no choice has been made yet
     if (page >= 3 && !selected) {
       page = 2;
     }
@@ -661,7 +671,9 @@
     if (pushHistory) {
       const targetHash = `#page-${page}`;
       if (window.location.hash !== targetHash) {
-        history.pushState({ page }, "", targetHash);
+        try {
+          history.pushState({ page }, "", targetHash);
+        } catch (_) {}
       }
     }
   }
@@ -669,7 +681,7 @@
   function parsePageFromHash() {
     const match = window.location.hash.match(/^#page-([1-5])$/);
     if (match) return Number(match[1]);
-    return getSelectedGift() ? 1 : 1;
+    return 1;
   }
 
   function openConfirmModal(choice) {
@@ -678,36 +690,17 @@
     const modal = document.getElementById("confirmModal");
     const label = document.getElementById("modalChoiceLabel");
     const d = GIFT_DATA[choice];
-    label.textContent = `${d.code}：${d.title}`;
-    modal.classList.remove("hidden");
+    if (label && d) label.textContent = `${d.code}：${d.title}`;
+    if (modal) modal.classList.remove("hidden");
   }
 
   function closeConfirmModal() {
     pendingChoice = null;
-    document.getElementById("confirmModal").classList.add("hidden");
+    const modal = document.getElementById("confirmModal");
+    if (modal) modal.classList.add("hidden");
   }
 
-  // Event bindings
-  document.addEventListener("click", (e) => {
-    const goBtn = e.target.closest("[data-go]");
-    if (goBtn) {
-      goToPage(goBtn.getAttribute("data-go"), true);
-      return;
-    }
-
-    const selectBtn = e.target.closest("[data-select-gift]");
-    if (selectBtn) {
-      const choice = selectBtn.getAttribute("data-select-gift");
-      openConfirmModal(choice);
-      return;
-    }
-  });
-
-  document.getElementById("brandBtn").addEventListener("click", () => {
-    goToPage(1, true);
-  });
-
-  document.getElementById("confirmChoiceBtn").addEventListener("click", () => {
+  function confirmChoice() {
     if (!pendingChoice) return;
     const choice = pendingChoice;
     setSelectedGift(choice);
@@ -715,41 +708,43 @@
     closeConfirmModal();
     renderChoiceState();
     goToPage(3, true);
-  });
+  }
 
-  document.getElementById("cancelChoiceBtn").addEventListener("click", () => {
-    closeConfirmModal();
-  });
-
-  document.getElementById("toggleHintBtn").addEventListener("click", () => {
+  function toggleHint() {
     const next = !isHintOpen();
     setHintOpen(next);
-    const panel = document.getElementById("extraHintPanel");
-    const btn = document.getElementById("toggleHintBtn");
-    panel.classList.toggle("hidden", !next);
-    btn.setAttribute("aria-expanded", next ? "true" : "false");
-    btn.innerHTML = next
-      ? `追加ヒントを閉じる <span class="arrow">－</span>`
-      : `追加ヒントを見る <span class="arrow">＋</span>`;
-  });
+    renderCluePage();
+  }
+
+  // Expose handlers for inline onclick fallbacks
+  window.__tlgiOpenModal = openConfirmModal;
+  window.__tlgiCloseModal = closeConfirmModal;
+  window.__tlgiConfirmChoice = confirmChoice;
+  window.__tlgiGo = (page) => goToPage(page, true);
+  window.__tlgiToggleHint = toggleHint;
 
   // Hidden reset helper for the gift giver (tap colophon title 5 times on Page 05)
-  document.getElementById("colophonMark").addEventListener("click", () => {
-    colophonTaps += 1;
-    clearTimeout(colophonTimer);
-    colophonTimer = setTimeout(() => {
-      colophonTaps = 0;
-    }, 2000);
-    if (colophonTaps >= 5) {
-      colophonTaps = 0;
-      if (window.confirm("テスト用に選択状態をリセットしますか？")) {
-        localStorage.removeItem(STORAGE_KEYS.gift);
-        localStorage.removeItem(STORAGE_KEYS.hintOpen);
-        renderChoiceState();
-        goToPage(1, true);
+  const colophonMark = document.getElementById("colophonMark");
+  if (colophonMark) {
+    colophonMark.addEventListener("click", () => {
+      colophonTaps += 1;
+      clearTimeout(colophonTimer);
+      colophonTimer = setTimeout(() => {
+        colophonTaps = 0;
+      }, 2000);
+      if (colophonTaps >= 5) {
+        colophonTaps = 0;
+        if (window.confirm("テスト用に選択状態をリセットしますか？")) {
+          try {
+            localStorage.removeItem(STORAGE_KEYS.gift);
+            localStorage.removeItem(STORAGE_KEYS.hintOpen);
+          } catch (_) {}
+          renderChoiceState();
+          goToPage(1, true);
+        }
       }
-    }
-  });
+    });
+  }
 
   window.addEventListener("popstate", () => {
     goToPage(parsePageFromHash(), false);
@@ -761,9 +756,11 @@
   const initialPage = parsePageFromHash();
   goToPage(initialPage, false);
   if (!window.location.hash) {
-    history.replaceState({ page: initialPage }, "", `#page-${initialPage}`);
+    try {
+      history.replaceState({ page: initialPage }, "", `#page-${initialPage}`);
+    } catch (_) {}
   }
 })();
-</script>
+  </script>
 </body>
 </html>
