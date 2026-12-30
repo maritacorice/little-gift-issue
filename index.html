@@ -92,9 +92,9 @@
         <div class="cover-footer-block">
           <p class="cover-jp">今年のクリスマスは、少しだけ特別な贈りものを。</p>
           <p class="cover-note">何気ない日常を、これからは夫婦として大切にしていきたい。</p>
-          <button type="button" class="editorial-btn primary" data-go="2">
-            OPEN THE ISSUE <span class="arrow">→</span>
-          </button>
+          <button type="button" class="editorial-btn primary" data-go="2" onclick="document.querySelectorAll('.mag-page').forEach(s=>s.classList.remove('active'));document.getElementById('page-2').classList.add('active');window.scrollTo(0,0);">
+  OPEN THE ISSUE <span class="arrow">→</span>
+</button>
         </div>
       </div>
     </section>
