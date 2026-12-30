@@ -9,6 +9,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .gift-switcher {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0 18px;
+    }
+    .gift-switch-btn {
+      appearance: none;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      padding: 8px 14px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+    .gift-switch-btn.is-active {
+      opacity: 1;
+      font-weight: 600;
+      background: rgba(128, 40, 40, 0.12);
+    }
+    .choice-editorial-card.is-selected {
+      outline: 2px solid rgba(140, 45, 45, 0.55);
+      outline-offset: 4px;
+    }
+  </style>
 </head>
 <body>
   <div class="grain-overlay" aria-hidden="true"></div>
@@ -111,14 +140,14 @@
 
       <p class="lead-jp">
         今年のプレゼントは、ふたつ用意しました。<br />
-        どちらかひとつ、今の気分で選んでください。
+        まずは直感で選んでみて。あとから両方とも見られます。
       </p>
 
       <div id="lockedNotice" class="locked-notice hidden" role="status">
-        <span class="locked-badge">SELECTED</span>
+        <span class="locked-badge">FIRST PICK</span>
         <p id="lockedNoticeText"></p>
         <button type="button" class="editorial-btn secondary" data-go="3" onclick="window.__tlgiGo && window.__tlgiGo(3)">
-          選んだギフトのページへ <span class="arrow">→</span>
+          ギフトの詳細ページへ <span class="arrow">→</span>
         </button>
       </div>
 
@@ -182,7 +211,7 @@
         </article>
       </div>
 
-      <p class="choice-footnote">※ 一度決定した選択は変更できません。直感で選んでみてください。</p>
+      <p class="choice-footnote">※ どちらを選んでも、あとから A / B 両方の内容とヒントを見返せます。</p>
     </section>
 
     <!-- ==================== PAGE 03: GIFT REVEAL ==================== -->
@@ -193,7 +222,16 @@
         <span>REVEAL</span>
       </div>
 
-      <!-- Content injected dynamically based on A or B -->
+      <div class="gift-switcher" role="group" aria-label="表示するギフトを切り替え">
+        <button type="button" class="gift-switch-btn" data-view-gift="A" onclick="window.__tlgiViewGift && window.__tlgiViewGift('A', 3)">
+          OPTION A: SLOW DOWN
+        </button>
+        <button type="button" class="gift-switch-btn" data-view-gift="B" onclick="window.__tlgiViewGift && window.__tlgiViewGift('B', 3)">
+          OPTION B: GET INSPIRED
+        </button>
+      </div>
+
+      <!-- Content injected dynamically based on viewed gift (A or B) -->
       <div id="revealContent"></div>
 
       <div class="page-cta-area">
@@ -218,7 +256,16 @@
         ちょっとしたヒントを手がかりに、探してみてください。
       </p>
 
-      <!-- Content injected dynamically based on A or B -->
+      <div class="gift-switcher" role="group" aria-label="表示するヒントを切り替え">
+        <button type="button" class="gift-switch-btn" data-view-gift="A" onclick="window.__tlgiViewGift && window.__tlgiViewGift('A', 4)">
+          OPTION A のヒント
+        </button>
+        <button type="button" class="gift-switch-btn" data-view-gift="B" onclick="window.__tlgiViewGift && window.__tlgiViewGift('B', 4)">
+          OPTION B のヒント
+        </button>
+      </div>
+
+      <!-- Content injected dynamically based on viewed gift (A or B) -->
       <div id="clueContent"></div>
 
       <div class="clue-hint-box">
@@ -311,8 +358,8 @@
           <button type="button" class="editorial-btn text-only" data-go="1" onclick="window.__tlgiGo && window.__tlgiGo(1)">
             ← 表紙へ戻る
           </button>
-          <button type="button" class="editorial-btn text-only" data-go="4" onclick="window.__tlgiGo && window.__tlgiGo(4)">
-            ヒントページを見返す
+          <button type="button" class="editorial-btn text-only" data-go="2" onclick="window.__tlgiGo && window.__tlgiGo(2)">
+            A / B をもう一度見る
           </button>
         </div>
       </div>
@@ -327,8 +374,8 @@
       <h3 class="modal-title" id="confirmTitle">この選択で決定しますか？</h3>
       <p class="modal-choice-label" id="modalChoiceLabel"></p>
       <p class="modal-note">
-        一度決定すると、もう一方のプレゼントは選べなくなります。<br />
-        よろしいですか？
+        最初に選んだギフトとして記録されます。<br />
+        あとからもう一方のギフトやヒントも見返せます。
       </p>
       <div class="modal-actions">
         <button type="button" class="editorial-btn primary" id="confirmChoiceBtn" onclick="window.__tlgiConfirmChoice && window.__tlgiConfirmChoice()">
@@ -434,6 +481,7 @@
   };
 
   let pendingChoice = null;
+  let activeViewGift = "A";
   let colophonTaps = 0;
   let colophonTimer = null;
 
@@ -450,6 +498,10 @@
     try {
       localStorage.setItem(STORAGE_KEYS.gift, choice);
     } catch (_) {}
+  }
+
+  function getActiveGift() {
+    return activeViewGift || getSelectedGift() || "A";
   }
 
   function isHintOpen() {
@@ -495,6 +547,13 @@
     }
   }
 
+  function updateSwitchButtons() {
+    const current = getActiveGift();
+    document.querySelectorAll("[data-view-gift]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-view-gift") === current);
+    });
+  }
+
   function renderChoiceState() {
     const selected = getSelectedGift();
     const lockedNotice = document.getElementById("lockedNotice");
@@ -505,44 +564,34 @@
       const data = GIFT_DATA[selected];
       if (lockedNotice) lockedNotice.classList.remove("hidden");
       if (lockedNoticeText) {
-        lockedNoticeText.textContent = `すでに「${data.code}：${data.title}」を選択済みです。選択は変更できません。`;
+        lockedNoticeText.textContent = `最初に選んだのは「${data.code}：${data.title}」です。A / B どちらもいつでも見られます。`;
       }
-      cards.forEach((card) => {
-        const c = card.getAttribute("data-choice");
-        const btn = card.querySelector(".choice-btn");
-        if (c === selected) {
-          card.classList.add("is-selected");
-          card.classList.remove("is-locked-out");
-          if (btn) {
-            btn.textContent = "選択済み ✓";
-            btn.disabled = true;
-          }
-        } else {
-          card.classList.add("is-locked-out");
-          card.classList.remove("is-selected");
-          if (btn) btn.disabled = true;
-        }
-      });
-    } else {
-      if (lockedNotice) lockedNotice.classList.add("hidden");
-      cards.forEach((card) => {
-        const c = card.getAttribute("data-choice");
-        const btn = card.querySelector(".choice-btn");
-        card.classList.remove("is-selected", "is-locked-out");
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = `${c} を選ぶ <span class="arrow">→</span>`;
-        }
-      });
+    } else if (lockedNotice) {
+      lockedNotice.classList.add("hidden");
     }
+
+    cards.forEach((card) => {
+      const c = card.getAttribute("data-choice");
+      const btn = card.querySelector(".choice-btn");
+      card.classList.remove("is-locked-out");
+      card.classList.toggle("is-selected", c === selected);
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = c === selected
+          ? `${c} を見る（最初に選択） <span class="arrow">→</span>`
+          : `${c} を選ぶ <span class="arrow">→</span>`;
+      }
+    });
   }
 
   function renderRevealPage() {
-    const selected = getSelectedGift();
+    const gift = getActiveGift();
     const container = document.getElementById("revealContent");
-    if (!container || !selected) return;
+    if (!container) return;
 
-    const d = GIFT_DATA[selected];
+    const d = GIFT_DATA[gift];
+    const firstPick = getSelectedGift();
+    const pickTag = firstPick === gift ? " · FIRST PICK" : "";
     const itemsHtml = d.items
       .map(
         (item) => `
@@ -554,7 +603,7 @@
       .join("");
 
     container.innerHTML = `
-      <div class="reveal-badge">YOU CHOSE ${d.code}</div>
+      <div class="reveal-badge">VIEWING ${d.code}${pickTag}</div>
       <h2 class="section-title">${d.title}</h2>
       <p class="cover-subtitle" style="margin-top:-10px;margin-bottom:12px;">${d.subtitle}</p>
 
@@ -563,7 +612,7 @@
           <img src="${d.heroImg}" alt="${d.heroAlt}" data-fallback-label="${d.title}" />
         </div>
         <figcaption class="editorial-caption">
-          <span class="cap-no">${selected} / 01</span>
+          <span class="cap-no">${gift} / 01</span>
           <span>${d.heroCaption}</span>
         </figcaption>
       </figure>
@@ -576,7 +625,7 @@
             <img src="${d.subImg1}" alt="${d.subAlt1}" data-fallback-label="${d.subCap1}" />
           </div>
           <figcaption class="editorial-caption">
-            <span class="cap-no">${selected} / 02</span>
+            <span class="cap-no">${gift} / 02</span>
             <span>${d.subCap1}</span>
           </figcaption>
         </figure>
@@ -585,7 +634,7 @@
             <img src="${d.subImg2}" alt="${d.subAlt2}" data-fallback-label="${d.subCap2}" />
           </div>
           <figcaption class="editorial-caption">
-            <span class="cap-no">${selected} / 03</span>
+            <span class="cap-no">${gift} / 03</span>
             <span>${d.subCap2}</span>
           </figcaption>
         </figure>
@@ -599,18 +648,19 @@
       <p class="mystery-note">${d.mystery}</p>
     `;
 
+    updateSwitchButtons();
     applyImageFallbacks(container);
   }
 
   function renderCluePage() {
-    const selected = getSelectedGift();
+    const gift = getActiveGift();
     const container = document.getElementById("clueContent");
     const extraContainer = document.getElementById("extraHintContent");
     const toggleBtn = document.getElementById("toggleHintBtn");
     const panel = document.getElementById("extraHintPanel");
-    if (!container || !selected) return;
+    if (!container) return;
 
-    const d = GIFT_DATA[selected];
+    const d = GIFT_DATA[gift];
 
     container.innerHTML = `
       <figure class="editorial-figure">
@@ -645,17 +695,13 @@
         : `追加ヒントを見る <span class="arrow">＋</span>`;
     }
 
+    updateSwitchButtons();
     applyImageFallbacks(container);
   }
 
   function goToPage(rawPage, pushHistory = true) {
     let page = Number(rawPage);
     if (![1, 2, 3, 4, 5].includes(page)) page = 1;
-
-    const selected = getSelectedGift();
-    if (page >= 3 && !selected) {
-      page = 2;
-    }
 
     if (page === 2) renderChoiceState();
     if (page === 3) renderRevealPage();
@@ -685,7 +731,6 @@
   }
 
   function openConfirmModal(choice) {
-    if (getSelectedGift()) return;
     pendingChoice = choice;
     const modal = document.getElementById("confirmModal");
     const label = document.getElementById("modalChoiceLabel");
@@ -703,11 +748,22 @@
   function confirmChoice() {
     if (!pendingChoice) return;
     const choice = pendingChoice;
-    setSelectedGift(choice);
+    if (!getSelectedGift()) {
+      setSelectedGift(choice);
+    }
+    activeViewGift = choice;
     setHintOpen(false);
     closeConfirmModal();
     renderChoiceState();
     goToPage(3, true);
+  }
+
+  function viewGift(choice, targetPage) {
+    if (choice !== "A" && choice !== "B") return;
+    activeViewGift = choice;
+    if (targetPage === 3) renderRevealPage();
+    if (targetPage === 4) renderCluePage();
+    if (targetPage) goToPage(targetPage, true);
   }
 
   function toggleHint() {
@@ -720,6 +776,7 @@
   window.__tlgiOpenModal = openConfirmModal;
   window.__tlgiCloseModal = closeConfirmModal;
   window.__tlgiConfirmChoice = confirmChoice;
+  window.__tlgiViewGift = viewGift;
   window.__tlgiGo = (page) => goToPage(page, true);
   window.__tlgiToggleHint = toggleHint;
 
@@ -739,6 +796,7 @@
             localStorage.removeItem(STORAGE_KEYS.gift);
             localStorage.removeItem(STORAGE_KEYS.hintOpen);
           } catch (_) {}
+          activeViewGift = "A";
           renderChoiceState();
           goToPage(1, true);
         }
@@ -751,8 +809,10 @@
   });
 
   // Initial load
+  activeViewGift = getSelectedGift() || "A";
   applyImageFallbacks(document);
   renderChoiceState();
+  updateSwitchButtons();
   const initialPage = parsePageFromHash();
   goToPage(initialPage, false);
   if (!window.location.hash) {
